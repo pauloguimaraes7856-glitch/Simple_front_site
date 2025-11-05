@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyTrack — Stay Focused, Study Smarter</title>
+  <meta name="description" content="A modern landing page for StudyTrack — your study planner and motivator.">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="home.html" class="logo">StudyTrack</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="home.html" aria-current="page">Home</a></li>
+          <li><a href="index.html">Landing</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="#cta" class="btn btn--small">Try now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Stay Focused, Study Smarter.</h1>
+      <p>Organize your tasks, track your learning, and make progress every day with <strong>StudyTrack</strong>.</p>
+      <a href="#cta" class="btn btn--primary">Start for Free</a>
+    </div>
+  </section>
+
+  <section class="section features">
+    <h2>Why choose StudyTrack?</h2>
+    <div class="features-grid">
+      <article>
+        <h3>📚 Smart Planner</h3>
+        <p>Organize your study time with customizable goals and progress bars.</p>
+      </article>
+      <article>
+        <h3>💬 Daily Motivation</h3>
+        <p>Receive inspiring quotes and reminders to keep your focus high.</p>
+      </article>
+      <article>
+        <h3>📈 Progress Tracking</h3>
+        <p>Visualize your improvement week by week with detailed charts.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section testimonials">
+    <h2>What students say</h2>
+    <div class="testimonials-grid">
+      <article>
+        <p>“StudyTrack completely changed how I organize my time. I finally stopped procrastinating!”</p>
+        <span>— Emma, CS student</span>
+      </article>
+      <article>
+        <p>“The daily motivation feature keeps me going. It’s like having a personal coach.”</p>
+        <span>— Louis, Engineering student</span>
+      </article>
+      <article>
+        <p>“Simple elegant and free. I love the clean design and the ease of use.”</p>
+        <span>— Clara, Economics student</span>
+      </article>
+    </div>
+  </section>
+
+  <section id="cta" class="section cta">
+    <h2>Join StudyTrack today</h2>
+    <form id="signupForm" action="#" method="post">
+      <input type="email" placeholder="Your email" required>
+      <button type="submit" class="btn btn--primary">Sign Up</button>
+    </form>
+    <p class="form-message"></p>
+  </section>
+
+  <footer class="site-footer">
+    <p>2025 StudyTrack — Designed for students.</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    const form = document.getElementById('signupForm');
+    const message = document.querySelector('.form-message');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      message.textContent = "✅ Thanks for signing up! You’re now part of StudyTrack.";
+      form.reset();
+      setTimeout(() => message.textContent = "", 3500);
+    });
+  </script>
+</body>
+</html>

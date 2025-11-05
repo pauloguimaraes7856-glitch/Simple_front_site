@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyTrack — Organize your study time</title>
+  <meta name="description" content="StudyTrack helps you plan your study sessions easily.">
+  <meta name="keywords" content="study, student, productivity, landing page">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="home.html" class="logo">StudyTrack</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="index.html" aria-current="page">Landing</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="#cta" class="btn btn--small">Try now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Plan your study sessions with ease</h1>
+        <p>Stay motivated and keep track of your progress with StudyTrack.</p>
+        <a href="#cta" class="btn btn--primary">Get Started</a>
+      </div>
+    </section>
+
+    <section class="section features">
+      <h2>Why choose StudyTrack?</h2>
+      <div class="features-grid">
+        <article>
+          <h3>🎯 Simple</h3>
+          <p>Clean, intuitive and easy-to-use interface for all students.</p>
+        </article>
+        <article>
+          <h3>🧩 Flexible</h3>
+          <p>Adapt your study schedule to fit your own learning goals.</p>
+        </article>
+        <article>
+          <h3>💡 Free</h3>
+          <p>Completely free and accessible on any device.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="cta" class="section cta">
+      <h2>Join StudyTrack</h2>
+      <form id="signupForm" action="#" method="post">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit" class="btn btn--primary">Sign Up</button>
+      </form>
+      <p class="form-message"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>a2025 StudyTrack. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    const form = document.getElementById('signupForm');
+    const message = document.querySelector('.form-message');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      message.textContent = "✅ Thanks for signing up! Check your inbox soon.";
+      form.reset();
+      setTimeout(() => message.textContent = "", 3000);
+    });
+  </script>
+</body>
+</html>
